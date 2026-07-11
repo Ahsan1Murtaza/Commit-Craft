@@ -87,8 +87,8 @@ function activate(context) {
 
                         const stagedDiff = await new Promise((resolve, reject) => {
                             exec("git diff --staged", { cwd: repoPath }, (error, stdout, stderr) => {
-                                if (error || stderr) {
-                                    return reject({ error, stderr });
+                                if (error) {
+                                    return reject(error);
                                 }
                                 resolve(stdout || "");
                             });
@@ -98,7 +98,7 @@ function activate(context) {
                             return null;
                         });
 
-                        if (!stagedDiff) return;
+                        if (stagedDiff === null) return;
 
                         if (!stagedDiff.trim()) {
                             vscode.window.showInformationMessage("No staged changes to commit.");
